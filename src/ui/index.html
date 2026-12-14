@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VolumeForge · 音量均衡器</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 标题栏 ================= -->
+  <header class="titlebar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="30" y2="30">
+              <stop offset="0" stop-color="#4DD0FF" />
+              <stop offset="0.55" stop-color="#5B8CFF" />
+              <stop offset="1" stop-color="#8C6BFF" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#g1)" stroke-width="2.6" stroke-linecap="round">
+            <line x1="6" y1="13" x2="6" y2="19" />
+            <line x1="11" y1="9" x2="11" y2="23" />
+            <line x1="16" y1="5" x2="16" y2="27" />
+            <line x1="21" y1="10" x2="21" y2="22" />
+            <line x1="26" y1="14" x2="26" y2="18" />
+          </g>
+        </svg>
+        <span class="brand-ring" id="brandRing"></span>
+      </div>
+      <div class="brand-text">
+        <b>VolumeForge</b>
+        <span>音量均衡器 · Windows 11</span>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <span class="tab-pill" id="tabPill"></span>
+      <button class="tab is-active" data-tab="eq">均衡器</button>
+      <button class="tab" data-tab="mix">混音器</button>
+      <button class="tab" data-tab="dev">输出设备</button>
+    </nav>
+
+    <div class="win-actions">
+      <button class="ghost-btn" id="themeBtn" title="切换主题">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><line x1="12" y1="2.4" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.6"/><line x1="2.4" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.6" y2="12"/><line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/><line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 1 1 10.4 4a6.6 6.6 0 0 0 9.6 10.5z"/></svg>
+      </button>
+      <button class="win-btn" id="minBtn" title="最小化"><svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg></button>
+      <button class="win-btn close" id="closeBtn" title="关闭"><svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ================= 内容 ================= -->
+  <main class="content">
+
+    <!-- ---------- 均衡器 ---------- -->
+    <section class="view is-active" id="view-eq">
+      <div class="eq-grid">
+        <div class="panel eq-panel">
+          <div class="panel-head">
+            <div>
+              <h2>十段图形均衡器</h2>
+              <p class="sub">拖动节点或推子调节，曲线实时绘制</p>
+            </div>
+            <div class="chip-row">
+              <button class="chip toggle is-on" id="eqEnable">已启用</button>
+              <div class="status" id="apoStatus"><i class="dot"></i><span>检测中…</span></div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="eqCanvas"></canvas>
+            <div class="curve-tip" id="curveTip"></div>
+          </div>
+
+          <div class="faders" id="faders"></div>
+        </div>
+
+        <aside class="side">
+          <div class="panel">
+            <h3>预置音色</h3>
+            <div class="presets" id="presets"></div>
+          </div>
+
+          <div class="panel">
+            <div class="preamp-head">
+              <h3>前级增益</h3>
+              <span class="mono" id="preampValue">0.0 dB</span>
+            </div>
+            <div class="hslider" id="preampSlider"><div class="hs-track"><div class="hs-fill"></div><div class="hs-thumb"></div></div></div>
+            <p class="hint">提升频段时建议同步降低前级，避免削波失真。</p>
+            <div class="actions">
+              <button class="btn primary" id="applyBtn">应用到系统</button>
+              <button class="btn" id="exportBtn">导出配置</button>
+            </div>
+            <p class="hint" id="apoHint"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------- 混音器 ---------- -->
+    <section class="view" id="view-mix">
+      <div class="panel master-card">
+        <div class="master-left">
+          <button class="mute-btn" id="masterMute" title="静音">
+            <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path class="wv" d="M15.4 9a4.2 4.2 0 0 1 0 6"/><path class="wv2" d="M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+            <svg class="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><line x1="15.5" y1="9.5" x2="20.5" y2="14.5"/><line x1="20.5" y1="9.5" x2="15.5" y2="14.5"/></svg>
+          </button>
+          <div class="master-meta">
+            <span class="label">主输出</span>
+            <span class="big" id="masterValue">--</span>
+            <span class="device-name" id="masterDevice">读取中…</span>
+          </div>
+        </div>
+        <div class="master-right">
+          <div class="hslider" id="masterSlider"><div class="hs-track"><div class="hs-fill"></div><div class="hs-thumb"></div></div></div>
+          <div class="strip-box">
+            <span class="strip-label">LEVEL</span>
+            <canvas id="levelStrip" class="level-strip"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel apps-panel">
+        <div class="panel-head">
+          <div>
+            <h2>应用音量</h2>
+            <p class="sub" id="appCount">正在枚举音频会话…</p>
+          </div>
+          <div class="chip-row">
+            <button class="chip" id="muteAll">全部静音</button>
+            <button class="chip" id="refreshBtn">刷新</button>
+          </div>
+        </div>
+        <div class="app-list" id="appList"></div>
+        <div class="empty" id="appEmpty" hidden>当前没有应用在播放声音，播放后会自动出现。</div>
+      </div>
+    </section>
+
+    <!-- ---------- 设备 ---------- -->
+    <section class="view" id="view-dev">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>输出设备</h2>
+            <p class="sub">切换播放设备，或前往系统声音设置做更细调整</p>
+          </div>
+          <button class="chip" id="openSound">打开系统声音设置</button>
+        </div>
+        <div class="dev-list" id="devList"></div>
+      </div>
+
+      <div class="panel about">
+        <div class="about-grid">
+          <div><span class="k">构建</span><span class="v">VolumeForge 1.0.0</span></div>
+          <div><span class="k">运行环境</span><span class="v" id="envText">—</span></div>
+          <div><span class="k">均衡引擎</span><span class="v" id="engineText">—</span></div>
+          <div><span class="k">系统</span><span class="v">Windows 11 26H2</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

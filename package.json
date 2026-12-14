@@ -1,0 +1,19 @@
+{
+  "name": "volume-forge",
+  "productName": "VolumeForge",
+  "version": "1.0.0",
+  "description": "Windows 11 音量均衡器 / 音频控制台 — Fluent 界面的主音量、应用混音与 10 段均衡器",
+  "main": "src/main.js",
+  "author": "nczy7",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "node tools/make-icon.js",
+    "dist": "node tools/build.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^43.3.0"
+  }
+}

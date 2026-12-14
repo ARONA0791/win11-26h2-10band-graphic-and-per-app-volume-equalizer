@@ -2,6 +2,8 @@
 
 一个 Fluent Design 风格的 Windows 11 音频控制台：**十段图形均衡器 + 应用级混音器 + 输出设备切换**，界面无边框、跟随深浅色主题，全部用系统原生 Core Audio（WASAPI）驱动，不安装任何驱动。
 
+> 仓库地址：<https://github.com/ARONA0791/win11-26h2-10band-graphic-and-per-app-volume-equalizer>
+
 ![均衡器](docs/screenshots/均衡器.png)
 
 ## 功能
@@ -29,6 +31,9 @@ G:\VolumeForge\VolumeForge\VolumeForge.exe
 ### 方式二：从源码运行
 
 ```bash
+git clone https://github.com/ARONA0791/win11-26h2-10band-graphic-and-per-app-volume-equalizer.git
+cd win11-26h2-10band-graphic-and-per-app-volume-equalizer
+
 npm install          # 安装 Electron 与打包器
 npm start            # 开发模式启动
 npm run dist         # 打包便携版到 dist/
